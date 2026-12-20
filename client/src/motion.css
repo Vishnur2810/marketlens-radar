@@ -1,0 +1,75 @@
+.click-wave {
+  position: fixed;
+  z-index: 2147483646;
+  width: 46px;
+  height: 46px;
+  margin: -23px;
+  border: 2px solid var(--feedback-color);
+  border-radius: 50%;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(button, a[href], [role=button], [role=link]):not(:disabled) {
+    transition-property: background-color, color, border-color, box-shadow, opacity, transform, scale;
+    transition-duration: 145ms;
+    transition-timing-function: ease-out;
+  }
+  :is(button, a[href], [role=button], [role=link]):not(:disabled):active {
+    scale: .96;
+    transition-duration: 65ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .click-wave { display: none; }
+}
+:root { --feedback-color: #ff55aa; }
+.radar-sweep {
+  position: absolute;
+  inset: 4.286%;
+  border-radius: 50%;
+  background: conic-gradient(from 90deg, transparent 79%, #ff168442 97%, #ff2996a6);
+  pointer-events: none;
+}
+.radar-sweep::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background: #ff70b6;
+  box-shadow: 0 0 12px #ff2190;
+}
+.prototype .motion-toggle {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  border-radius: 50%;
+  padding: 10px;
+  background: #242429;
+  color: #ff82bf;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .prototype .selected .dot { animation: lock-on 380ms ease-out; }
+  .prototype .meter i.fill { animation: meter-rise 175ms ease-out backwards; }
+  .prototype .fly { animation: reveal-menu 170ms ease-out; transform-origin: top right; }
+  .prototype .core::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid #ff80bf;
+    border-radius: inherit;
+    animation: signal 1.9s ease-out infinite;
+  }
+  .map:has([aria-label="Resume radar"]) .core::before { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) { .motion-toggle { display: none; } }
+@keyframes signal { from { scale: 1; opacity: .75; } to { scale: 4; opacity: 0; } }
+@keyframes lock-on { 0% { scale: .89; } 52% { scale: 1.12; } 100% { scale: 1; } }
+@keyframes meter-rise { from { opacity: 0; scale: 1 .3; } }
+@keyframes reveal-menu { from { opacity: 0; transform: translateY(-5px) scale(.98); } }
