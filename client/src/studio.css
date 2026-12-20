@@ -1,0 +1,31 @@
+body,.font-display,.font-sans{font-family:Space,sans-serif!important}
+[data-theme=dark] body.umber-canvas{background:#101011!important}
+[data-theme=dark] .smoked-glass,[data-theme=dark] .glass-panel{background:#19191d!important;border:1px solid #333338!important;box-shadow:none!important}
+.prototype.shell{position:relative;z-index:35}
+.prototype nav a{padding:9px 21px;border-radius:28px;transition:.2s}
+.prototype nav .on{background:#39393e;color:white}
+.prototype .fly{position:absolute;right:4%;top:66px;background:#1b1b20;border:1px solid #43434b;padding:16px;border-radius:16px;display:grid;gap:14px;min-width:225px;box-shadow:0 18px 50px #0006}
+.fly a,.fly button{display:flex;align-items:center;gap:10px}
+.prototype .actions a{flex:1;justify-content:center}
+.prototype .primary,.prototype .primary:hover{color:#140710}
+.prototype hr{border-bottom:1px solid #343436}
+.prototype .pin b{max-width:112px;text-overflow:ellipsis;overflow:hidden}
+.prototype aside{overflow-wrap:anywhere}
+.prototype aside p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.prototype .map{display:grid;place-items:center}
+.prototype #disc{position:relative;grid-area:1/1}
+.prototype .heading select{max-width:25vw}
+.prototype canvas{max-width:none}
+.prototype .heading h1{color:white!important}
+.prototype svg{display:inline-block}
+.prototype .right button{color:#eee}
+.prototype .pin{background:none}
+.prototype button:disabled{opacity:.45}
+@media(max-width:850px){.prototype nav a{padding:9px 5px;font-size:13px;flex:1;text-align:center}.prototype .heading select{max-width:44vw}.prototype .pin b{max-width:73px}.prototype .fly{top:54px;z-index:3}}
+.prototype .pin b{max-width:135px}
+.prototype .brand{color:white;font-size:25px}
+.prototype .company-title{font-size:26px}
+.prototype .stage aside h2 a{font-size:24px;line-height:1.2;color:white}
+.prototype button.primary{background:#ff3998}
+.prototype header nav a{font-size:14px}
+@media(max-width:850px){.prototype .pin b{max-width:70px}.prototype header nav a{font-size:12px}}
